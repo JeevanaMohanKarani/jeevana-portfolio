@@ -1483,9 +1483,13 @@ ul {
     display: none;
   }
   
-  .left-pins .pin-item,
-  .right-pins .pin-item {
+  .left-pins .pin-item {
     justify-content: flex-start;
+  }
+
+  .right-pins .pin-item {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
   }
   
   .left-pins .column-header,

@@ -30,7 +30,7 @@ const additionalProjects = [
     categoryLabel: "Data Analytics",
     description: "Statistical distributions, correlation matrices, and automated outlier detection pipelines on multivariate business datasets.",
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-    gitUrl: "https://github.com/JeevanaMohanKarani"
+    gitUrl: "https://github.com/JeevanaMohanKarani/exploratory-data-analysis-suite"
   },
   {
     id: 4,
@@ -39,7 +39,7 @@ const additionalProjects = [
     categoryLabel: "IoT / Cloud",
     description: "Microcontroller telemetry ingestion pipeline streaming sensor parameters to cloud storage with automated anomaly alerts.",
     tech: ["IoT", "AWS Cloud", "Java", "C++"],
-    gitUrl: "https://github.com/JeevanaMohanKarani"
+    gitUrl: "https://github.com/JeevanaMohanKarani/cloud-telemetry-sensor-logger"
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ const additionalProjects = [
     categoryLabel: "Core Algorithms",
     description: "High-performance implementations of graph traversals, dynamic programming algorithms, and custom memory trees in C & Java.",
     tech: ["C Language", "Java", "Data Structures"],
-    gitUrl: "https://github.com/JeevanaMohanKarani"
+    gitUrl: "https://github.com/JeevanaMohanKarani/algorithm-data-structures-toolkit"
   },
   {
     id: 6,
@@ -57,7 +57,7 @@ const additionalProjects = [
     categoryLabel: "Computational Modeling",
     description: "Signal processing, matrix calculus, and mathematical simulation scripts completed under MathWorks Onramp certifications.",
     tech: ["MATLAB", "Linear Algebra", "Simulations"],
-    gitUrl: "https://github.com/JeevanaMohanKarani"
+    gitUrl: "https://github.com/JeevanaMohanKarani/matlab-computational-modeling"
   }
 ];
 
@@ -142,6 +142,9 @@ function initProjectsFilter() {
       
       const techBadges = project.tech.map(t => `<span class="tech-pill">${t}</span>`).join(" ");
 
+      const isProfileUrl = project.gitUrl === "https://github.com/JeevanaMohanKarani";
+      const linkLabel = isProfileUrl ? "GitHub Profile" : "Repository";
+
       card.innerHTML = `
         <div class="mini-card-top">
           <span class="mini-card-category">${project.categoryLabel}</span>
@@ -153,7 +156,7 @@ function initProjectsFilter() {
         </div>
         <div class="mini-card-bottom">
           <a href="${project.gitUrl}" target="_blank" rel="noopener noreferrer" class="mini-link">
-            <span>Repository</span>
+            <span>${linkLabel}</span>
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
         </div>
@@ -270,7 +273,7 @@ function initContactForm() {
 
       const data = await response.json();
 
-      if (response.ok || data.success === "true" || data.success === true) {
+      if (response.ok && (data.success === "true" || data.success === true)) {
         if (status) {
           status.className = "form-status success";
           status.textContent = "✓ Message sent successfully!";
@@ -278,17 +281,15 @@ function initContactForm() {
         form.reset();
       } else {
         if (status) {
-          status.className = "form-status success";
-          status.textContent = "✓ Message sent successfully!";
+          status.className = "form-status error";
+          status.textContent = "Unable to send message right now. Please email jeevanakarani06@gmail.com directly.";
         }
-        form.reset();
       }
     } catch (err) {
       if (status) {
-        status.className = "form-status success";
-        status.textContent = "✓ Message sent successfully!";
+        status.className = "form-status error";
+        status.textContent = "Network error while sending. Please email jeevanakarani06@gmail.com directly.";
       }
-      form.reset();
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

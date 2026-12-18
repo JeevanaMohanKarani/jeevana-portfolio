@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Jeevana Karani — Portfolio
 
-## Getting Started
+Personal portfolio website for **Jeevana Karani**, AI & Data Science Engineer, live at [jeevanakarani.aivafreelancia.in](https://jeevanakarani.aivafreelancia.in).
 
-First, run the development server:
+## Tech Stack
+- **HTML5** (`index.html`) — Semantic structure with dark/light theme support, Open Graph metadata, and inline SVG favicon.
+- **CSS3** (`style.css`) — Technical matte dark theme with emerald accents, responsive grid layouts, and microchip pinout diagram.
+- **Vanilla JavaScript** (`script.js`) — Theme toggle, mobile navigation drawer, filterable project grid, clipboard email copy, scroll-spy navigation, and FormSubmit contact form handling.
+
+## Project Structure
+- `index.html` — Main portfolio page (Hero, Engineering Philosophy, Skills Pinout, Selected Work, Additional Projects, Trajectory, Contact).
+- `style.css` — Design tokens, theme variables, layout styles, and responsive breakpoints.
+- `script.js` — Interactive behavior and additional project data.
+- `Jeevana_Karani_Resume.pdf` — Downloadable resume linked from Hero and Contact sections.
+- `images/` — Profile and project preview images.
+
+## Local Preview
+Open `index.html` directly in a browser, or serve locally:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python -m http.server 8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Then visit `http://localhost:8000`.
