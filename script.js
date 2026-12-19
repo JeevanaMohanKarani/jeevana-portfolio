@@ -10,6 +10,8 @@ const additionalProjects = [
     title: "Driving School Web Platform",
     category: "web",
     categoryLabel: "Web & Full Stack",
+    stat: "Full-Stack • Booking Flow",
+    image: "./images/projects/driving-school.png",
     description: "Full-stack booking and scheduling application for driving institutions with student progress tracking and test slot management.",
     tech: ["JavaScript", "HTML5", "CSS3", "Backend"],
     gitUrl: "https://github.com/JeevanaMohanKarani/Driving-School"
@@ -19,6 +21,8 @@ const additionalProjects = [
     title: "Explainable AI Customer Churn",
     category: "ai",
     categoryLabel: "Machine Learning / XAI",
+    stat: "SHAP / LIME • Feature Attribution",
+    image: "./images/projects/explainable-churn.png",
     description: "Predictive classification model paired with SHAP/LIME feature importance to explain factors driving subscriber attrition.",
     tech: ["Python", "scikit-learn", "XAI", "Pandas"],
     gitUrl: "https://github.com/JeevanaMohanKarani/explainable-ai-churn"
@@ -28,6 +32,8 @@ const additionalProjects = [
     title: "Exploratory Data Analysis Suite",
     category: "iot",
     categoryLabel: "Data Analytics",
+    stat: "300 Rows • 5 Features • IQR Outliers",
+    image: "./images/projects/correlation_heatmap.png",
     description: "Statistical distributions, correlation matrices, and automated outlier detection pipelines on multivariate business datasets.",
     tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
     gitUrl: "https://github.com/JeevanaMohanKarani/exploratory-data-analysis-suite"
@@ -37,8 +43,10 @@ const additionalProjects = [
     title: "Cloud Telemetry & Sensor Logger",
     category: "iot",
     categoryLabel: "IoT / Cloud",
+    stat: "40 Packets • 2 Alerts • SQLite",
+    image: "./images/projects/water-monitoring.png",
     description: "Microcontroller telemetry ingestion pipeline streaming sensor parameters to cloud storage with automated anomaly alerts.",
-    tech: ["IoT", "AWS Cloud", "Java", "C++"],
+    tech: ["IoT", "AWS Cloud", "Python", "SQLite"],
     gitUrl: "https://github.com/JeevanaMohanKarani/cloud-telemetry-sensor-logger"
   },
   {
@@ -46,6 +54,8 @@ const additionalProjects = [
     title: "Algorithm & Data Structures Toolkit",
     category: "web",
     categoryLabel: "Core Algorithms",
+    stat: "4 Modules • BFS/DFS/DP/AVL",
+    image: null,
     description: "High-performance implementations of graph traversals, dynamic programming algorithms, and custom memory trees in C & Java.",
     tech: ["C Language", "Java", "Data Structures"],
     gitUrl: "https://github.com/JeevanaMohanKarani/algorithm-data-structures-toolkit"
@@ -55,6 +65,8 @@ const additionalProjects = [
     title: "MATLAB Computational Modeling",
     category: "ai",
     categoryLabel: "Computational Modeling",
+    stat: "0.641 → 0.105 RMSE (-83.7%)",
+    image: "./images/projects/signal_spectrum.png",
     description: "Signal processing, matrix calculus, and mathematical simulation scripts completed under MathWorks Onramp certifications.",
     tech: ["MATLAB", "Linear Algebra", "Simulations"],
     gitUrl: "https://github.com/JeevanaMohanKarani/matlab-computational-modeling"
@@ -74,6 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initMobileMenu();
   initProjectsFilter();
+  initProjectCharts();
   initCopyEmail();
   initContactForm();
   initScrollHighlight();
@@ -152,11 +165,19 @@ function initProjectsFilter() {
 
       const isProfileUrl = project.gitUrl === "https://github.com/JeevanaMohanKarani";
       const linkLabel = isProfileUrl ? "GitHub Profile" : "Repository";
+      const thumbHtml = project.image
+        ? `<div class="mini-card-thumb"><img src="${project.image}" alt="${project.title}" loading="lazy"></div>`
+        : "";
+      const statHtml = project.stat
+        ? `<div class="mini-card-stat">${project.stat}</div>`
+        : "";
 
       card.innerHTML = `
+        ${thumbHtml}
         <div class="mini-card-top">
           <span class="mini-card-category">${project.categoryLabel}</span>
           <h4 class="mini-card-title">${project.title}</h4>
+          ${statHtml}
           <p class="mini-card-desc">${project.description}</p>
         </div>
         <div class="project-tech-tags" style="margin-bottom: 1rem;">
@@ -333,4 +354,124 @@ function initScrollHighlight() {
       }
     });
   });
+}
+
+/* --- Statistical Project Visuals (Chart.js) --- */
+function initProjectCharts() {
+  if (typeof Chart === "undefined") return;
+
+  const benchmarkCtx = document.getElementById("benchmarkChart");
+  const signalCtx = document.getElementById("signalChart");
+  if (!benchmarkCtx || !signalCtx) return;
+
+  const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
+  const getPalette = () => ({
+    text: isLight() ? "#475569" : "#9CA3AF",
+    grid: isLight() ? "rgba(15, 23, 42, 0.08)" : "rgba(255, 255, 255, 0.07)",
+    accent: isLight() ? "#059669" : "#10B981",
+    accentSoft: isLight() ? "rgba(5, 150, 105, 0.22)" : "rgba(16, 185, 129, 0.25)",
+    secondary: isLight() ? "#64748B" : "#6B7280",
+  });
+
+  const p = getPalette();
+
+  const benchmarkChart = new Chart(benchmarkCtx, {
+    type: "bar",
+    data: {
+      labels: [
+        "CNN Damage Acc.",
+        "Signal Noise Cut",
+        "Asset Pipeline Cut",
+        "CLS Shift Cut",
+        "Retention Lift"
+      ],
+      datasets: [{
+        label: "Measured %",
+        data: [92.0, 83.7, 40.0, 30.0, 25.0],
+        backgroundColor: p.accentSoft,
+        borderColor: p.accent,
+        borderWidth: 1.5,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.parsed.y}%`
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: { color: p.text, callback: (v) => `${v}%` },
+          grid: { color: p.grid }
+        }
+      }
+    }
+  });
+
+  const signalChart = new Chart(signalCtx, {
+    type: "bar",
+    data: {
+      labels: ["Raw Noisy RMSE", "Filtered LPF RMSE", "IoT Drop Cut (%)"],
+      datasets: [
+        {
+          label: "Before / Baseline",
+          data: [0.6413, 0.1048, 0.15],
+          backgroundColor: [
+            "rgba(239, 68, 68, 0.35)",
+            p.accentSoft,
+            "rgba(59, 130, 246, 0.3)"
+          ],
+          borderColor: ["#EF4444", p.accent, "#3B82F6"],
+          borderWidth: 1.5,
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: {
+          ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: p.text },
+          grid: { color: p.grid }
+        }
+      }
+    }
+  });
+
+  // Sync chart theme on toggle
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      setTimeout(() => {
+        const next = getPalette();
+        [benchmarkChart, signalChart].forEach(chart => {
+          chart.options.scales.x.ticks.color = next.text;
+          chart.options.scales.y.ticks.color = next.text;
+          chart.options.scales.y.grid.color = next.grid;
+          chart.update();
+        });
+      }, 20);
+    });
+  }
 }

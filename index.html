@@ -480,6 +480,21 @@
               A deep convolutional neural network (CNN) model engineered to classify damage severity and vehicle body part defects across variable lighting conditions and angles to streamline insurance claims.
             </p>
 
+            <div class="project-metrics-row">
+              <div class="metric-chip">
+                <span class="metric-val">92%</span>
+                <span class="metric-lbl">Val Accuracy</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Multi-Class</span>
+                <span class="metric-lbl">Damage Severity</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">REST API</span>
+                <span class="metric-lbl">Real-Time Inference</span>
+              </div>
+            </div>
+
             <div class="project-tech-tags">
               <span class="tech-pill">Python</span>
               <span class="tech-pill">CNN</span>
@@ -517,6 +532,21 @@
               A high-precision object detection pipeline processing live video streams with optimized bounding box prediction, multi-class recognition, and low latency inference.
             </p>
 
+            <div class="project-metrics-row">
+              <div class="metric-chip">
+                <span class="metric-val">24 FPS</span>
+                <span class="metric-lbl">Live Stream Rate</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">&lt;5%</span>
+                <span class="metric-lbl">Spatial Deviation</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Multi-Class</span>
+                <span class="metric-lbl">Real-Time Tracking</span>
+              </div>
+            </div>
+
             <div class="project-tech-tags">
               <span class="tech-pill">Python</span>
               <span class="tech-pill">OpenCV</span>
@@ -552,6 +582,21 @@
             <p class="project-description">
               An intelligent Retrieval-Augmented Generation (RAG) system with vectorized document embeddings, cosine similarity search, and automated answer attribution from uploaded PDFs.
             </p>
+
+            <div class="project-metrics-row">
+              <div class="metric-chip">
+                <span class="metric-val">Cosine</span>
+                <span class="metric-lbl">Vector Retrieval</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Cited</span>
+                <span class="metric-lbl">Source Attribution</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">Multi-Page</span>
+                <span class="metric-lbl">PDF Ingestion</span>
+              </div>
+            </div>
 
             <div class="project-tech-tags">
               <span class="tech-pill">Python</span>
@@ -590,6 +635,21 @@
               An end-to-end IoT cloud telemetry application connecting embedded sensors to a mobile dashboard, logging pH, turbidity, and temperature levels with instantaneous threshold alerts.
             </p>
 
+            <div class="project-metrics-row">
+              <div class="metric-chip">
+                <span class="metric-val">Firebase</span>
+                <span class="metric-lbl">Realtime Sync</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">-15%</span>
+                <span class="metric-lbl">Drop Rate Cut</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-val">3 Metrics</span>
+                <span class="metric-lbl">pH • Turbidity • Temp</span>
+              </div>
+            </div>
+
             <div class="project-tech-tags">
               <span class="tech-pill">Android</span>
               <span class="tech-pill">IoT Sensors</span>
@@ -610,6 +670,35 @@
           </div>
         </article>
 
+      </div>
+
+      <!-- Statistical Benchmarks & Interactive Visuals -->
+      <div class="project-analytics-panel">
+        <div class="analytics-header">
+          <span class="section-tag">// STATISTICAL VISUALS &amp; BENCHMARKS</span>
+          <h3 class="analytics-title">Measured model &amp; engineering outcomes.</h3>
+        </div>
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-label">BENCHMARK METRICS (%)</span>
+              <span class="chart-sub">Verified across ML models &amp; production internships</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="benchmarkChart" aria-label="Measured project and engineering benchmark chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-label">SIGNAL DENOISING &amp; EDA</span>
+              <span class="chart-sub">Butterworth LPF RMSE: 0.6413 &rarr; 0.1048 (-83.7%)</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="signalChart" aria-label="Signal denoising RMSE comparison chart"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- More Projects Filter Grid -->
@@ -857,6 +946,8 @@
     </div>
   </footer>
 
+  <!-- Chart.js for Statistical Project Visuals -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <!-- Main JavaScript File -->
   <script src="script.js"></script>
 </body>
