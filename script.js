@@ -61,8 +61,16 @@ const additionalProjects = [
   }
 ];
 
+// Prevent automatic scroll restoration when opening without a section hash
+if ("scrollRestoration" in history && !window.location.hash) {
+  history.scrollRestoration = "manual";
+}
+
 // Initialize on DOM Ready
 document.addEventListener("DOMContentLoaded", () => {
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
   initThemeToggle();
   initMobileMenu();
   initProjectsFilter();
