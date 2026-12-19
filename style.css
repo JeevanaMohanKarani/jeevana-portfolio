@@ -991,11 +991,59 @@ ul {
 
 .project-preview-box {
   width: 100%;
-  height: 280px;
+  height: 310px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-tertiary);
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-mode-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.preview-mode-btn.active {
+  color: #0B0C10;
+  background-color: var(--accent-primary);
+}
+
+.preview-mode-btn:not(.active):hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.preview-pane {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.preview-pane.active {
+  display: block;
+}
+
+.preview-chart-pane {
+  padding: 0.85rem;
 }
 
 .project-img {

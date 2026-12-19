@@ -86,6 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initMobileMenu();
   initProjectsFilter();
+  initPreviewModeToggles();
   initProjectCharts();
   initCopyEmail();
   initContactForm();
@@ -356,13 +357,35 @@ function initScrollHighlight() {
   });
 }
 
+/* --- Selected Work Chart / Preview Toggle --- */
+function initPreviewModeToggles() {
+  const cards = document.querySelectorAll("[data-preview-card]");
+  cards.forEach(card => {
+    const buttons = card.querySelectorAll(".preview-mode-btn");
+    const chartPane = card.querySelector(".preview-chart-pane");
+    const imagePane = card.querySelector(".preview-image-pane");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-mode");
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (mode === "chart") {
+          chartPane.classList.add("active");
+          imagePane.classList.remove("active");
+        } else {
+          imagePane.classList.add("active");
+          chartPane.classList.remove("active");
+        }
+      });
+    });
+  });
+}
+
 /* --- Statistical Project Visuals (Chart.js) --- */
 function initProjectCharts() {
   if (typeof Chart === "undefined") return;
-
-  const benchmarkCtx = document.getElementById("benchmarkChart");
-  const signalCtx = document.getElementById("signalChart");
-  if (!benchmarkCtx || !signalCtx) return;
 
   const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
   const getPalette = () => ({
@@ -374,90 +397,241 @@ function initProjectCharts() {
   });
 
   const p = getPalette();
+  const charts = [];
 
-  const benchmarkChart = new Chart(benchmarkCtx, {
-    type: "bar",
-    data: {
-      labels: [
-        "CNN Damage Acc.",
-        "Signal Noise Cut",
-        "Asset Pipeline Cut",
-        "CLS Shift Cut",
-        "Retention Lift"
-      ],
-      datasets: [{
-        label: "Measured %",
-        data: [92.0, 83.7, 40.0, 30.0, 25.0],
-        backgroundColor: p.accentSoft,
-        borderColor: p.accent,
-        borderWidth: 1.5,
-        borderRadius: 6
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => `${ctx.parsed.y}%`
+  // Selected Work Card 1: CNN Damage Detection (92% Val Accuracy)
+  const w1 = document.getElementById("workChart1");
+  if (w1) {
+    charts.push(new Chart(w1, {
+      type: "doughnut",
+      data: {
+        labels: ["Validated Predictions (92%)", "Residual Error (8%)"],
+        datasets: [{
+          data: [92, 8],
+          backgroundColor: [p.accent, "rgba(239, 68, 68, 0.28)"],
+          borderColor: [p.accent, "#EF4444"],
+          borderWidth: 1.5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "66%",
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { color: p.text, font: { family: "JetBrains Mono", size: 11 } }
+          },
+          title: {
+            display: true,
+            text: "CNN Damage Classification (92% Val Acc.)",
+            color: p.text,
+            font: { family: "JetBrains Mono", size: 11 }
           }
         }
-      },
-      scales: {
-        x: {
-          ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
-          grid: { display: false }
-        },
-        y: {
-          beginAtZero: true,
-          max: 100,
-          ticks: { color: p.text, callback: (v) => `${v}%` },
-          grid: { color: p.grid }
-        }
       }
-    }
-  });
+    }));
+  }
 
-  const signalChart = new Chart(signalCtx, {
-    type: "bar",
-    data: {
-      labels: ["Raw Noisy RMSE", "Filtered LPF RMSE", "IoT Drop Cut (%)"],
-      datasets: [
-        {
-          label: "Before / Baseline",
-          data: [0.6413, 0.1048, 0.15],
-          backgroundColor: [
-            "rgba(239, 68, 68, 0.35)",
-            p.accentSoft,
-            "rgba(59, 130, 246, 0.3)"
-          ],
-          borderColor: ["#EF4444", p.accent, "#3B82F6"],
+  // Selected Work Card 2: Real-Time CV (24 FPS, <5% Deviation)
+  const w2 = document.getElementById("workChart2");
+  if (w2) {
+    charts.push(new Chart(w2, {
+      type: "bar",
+      data: {
+        labels: ["Stream Rate (FPS)", "Spatial Precision (%)", "Max Deviation (%)"],
+        datasets: [{
+          data: [24, 95, 5],
+          backgroundColor: [p.accentSoft, p.accentSoft, "rgba(245, 158, 11, 0.28)"],
+          borderColor: [p.accent, p.accent, "#F59E0B"],
           borderWidth: 1.5,
           borderRadius: 6
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false }
+        }]
       },
-      scales: {
-        x: {
-          ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
-          grid: { display: false }
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: "Real-Time CV Pipeline (24 FPS • <5% Error)",
+            color: p.text,
+            font: { family: "JetBrains Mono", size: 11 }
+          }
         },
-        y: {
-          beginAtZero: true,
-          ticks: { color: p.text },
-          grid: { color: p.grid }
+        scales: {
+          x: { ticks: { color: p.text, font: { family: "JetBrains Mono", size: 10 } }, grid: { display: false } },
+          y: { beginAtZero: true, max: 100, ticks: { color: p.text }, grid: { color: p.grid } }
         }
       }
-    }
-  });
+    }));
+  }
+
+  // Selected Work Card 3: RAG PDF Chatbot (Pipeline Architecture)
+  const w3 = document.getElementById("workChart3");
+  if (w3) {
+    charts.push(new Chart(w3, {
+      type: "bar",
+      data: {
+        labels: ["PDF Chunking", "Vector Embed", "Cosine Search", "Cited Answer"],
+        datasets: [{
+          label: "Pipeline Stage",
+          data: [1, 2, 3, 4],
+          backgroundColor: p.accentSoft,
+          borderColor: p.accent,
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: "RAG Grounded Retrieval Pipeline (4 Stages)",
+            color: p.text,
+            font: { family: "JetBrains Mono", size: 11 }
+          },
+          tooltip: {
+            callbacks: { label: (ctx) => `Stage ${ctx.parsed.x} of 4` }
+          }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 4, ticks: { stepSize: 1, color: p.text }, grid: { color: p.grid } },
+          y: { ticks: { color: p.text, font: { family: "JetBrains Mono", size: 10 } }, grid: { display: false } }
+        }
+      }
+    }));
+  }
+
+  // Selected Work Card 4: AquaSense IoT Telemetry (Thresholds & Drop Cut)
+  const w4 = document.getElementById("workChart4");
+  if (w4) {
+    charts.push(new Chart(w4, {
+      type: "bar",
+      data: {
+        labels: ["pH Safe Max", "Temp Max (°C)", "Drop Rate Cut (%)"],
+        datasets: [{
+          data: [8.5, 42, 15],
+          backgroundColor: ["rgba(59, 130, 246, 0.28)", "rgba(245, 158, 11, 0.28)", p.accentSoft],
+          borderColor: ["#3B82F6", "#F59E0B", p.accent],
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: "IoT Sensor Thresholds & -15% Drop Rate",
+            color: p.text,
+            font: { family: "JetBrains Mono", size: 11 }
+          }
+        },
+        scales: {
+          x: { ticks: { color: p.text, font: { family: "JetBrains Mono", size: 10 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: p.text }, grid: { color: p.grid } }
+        }
+      }
+    }));
+  }
+
+  const benchmarkCtx = document.getElementById("benchmarkChart");
+  const signalCtx = document.getElementById("signalChart");
+  if (benchmarkCtx) {
+    charts.push(new Chart(benchmarkCtx, {
+      type: "bar",
+      data: {
+        labels: [
+          "CNN Damage Acc.",
+          "Signal Noise Cut",
+          "Asset Pipeline Cut",
+          "CLS Shift Cut",
+          "Retention Lift"
+        ],
+        datasets: [{
+          label: "Measured %",
+          data: [92.0, 83.7, 40.0, 30.0, 25.0],
+          backgroundColor: p.accentSoft,
+          borderColor: p.accent,
+          borderWidth: 1.5,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.parsed.y}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { color: p.text, callback: (v) => `${v}%` },
+            grid: { color: p.grid }
+          }
+        }
+      }
+    }));
+  }
+
+  if (signalCtx) {
+    charts.push(new Chart(signalCtx, {
+      type: "bar",
+      data: {
+        labels: ["Raw Noisy RMSE", "Filtered LPF RMSE", "IoT Drop Cut (%)"],
+        datasets: [
+          {
+            label: "Measured Value",
+            data: [0.6413, 0.1048, 0.15],
+            backgroundColor: [
+              "rgba(239, 68, 68, 0.35)",
+              p.accentSoft,
+              "rgba(59, 130, 246, 0.3)"
+            ],
+            borderColor: ["#EF4444", p.accent, "#3B82F6"],
+            borderWidth: 1.5,
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: { color: p.text, font: { family: "JetBrains Mono", size: 11 } },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: p.text },
+            grid: { color: p.grid }
+          }
+        }
+      }
+    }));
+  }
 
   // Sync chart theme on toggle
   const toggleBtn = document.getElementById("theme-toggle");
@@ -465,10 +639,18 @@ function initProjectCharts() {
     toggleBtn.addEventListener("click", () => {
       setTimeout(() => {
         const next = getPalette();
-        [benchmarkChart, signalChart].forEach(chart => {
-          chart.options.scales.x.ticks.color = next.text;
-          chart.options.scales.y.ticks.color = next.text;
-          chart.options.scales.y.grid.color = next.grid;
+        charts.forEach(chart => {
+          if (chart.options.scales?.x) chart.options.scales.x.ticks.color = next.text;
+          if (chart.options.scales?.y) {
+            chart.options.scales.y.ticks.color = next.text;
+            chart.options.scales.y.grid.color = next.grid;
+          }
+          if (chart.options.plugins?.legend?.labels) {
+            chart.options.plugins.legend.labels.color = next.text;
+          }
+          if (chart.options.plugins?.title) {
+            chart.options.plugins.title.color = next.text;
+          }
           chart.update();
         });
       }, 20);
